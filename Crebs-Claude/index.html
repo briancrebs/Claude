@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geyserville Kiwanis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Header */
+        header {
+            background-color: #003087;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        header .logo img {
+            height: 70px;
+        }
+
+        header .logo-text h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        header .logo-text p {
+            font-size: 0.95rem;
+            color: #FECB00;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #FECB00;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #003087 0%, #0057b7 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+            color: #d9e8ff;
+        }
+
+        .hero .btn {
+            background-color: #FECB00;
+            color: #003087;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .hero .btn:hover {
+            background-color: #e6b800;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 4px solid #003087;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: #003087;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #555;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: #003087;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #FECB00;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .section p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+        }
+
+        /* Meeting Info */
+        .meeting-box {
+            background: white;
+            border-left: 6px solid #FECB00;
+            padding: 24px 30px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-family: Arial, sans-serif;
+        }
+
+        .meeting-box p {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .meeting-box strong {
+            color: #003087;
+        }
+
+        /* Calendar */
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            margin-top: 20px;
+        }
+
+        .calendar th {
+            background-color: #003087;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .calendar td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            vertical-align: top;
+            width: 14.28%;
+            height: 90px;
+            background: white;
+        }
+
+        .calendar td.inactive {
+            background-color: #f0f0f0;
+            color: #bbb;
+        }
+
+        .calendar td.today {
+            background-color: #fff8e1;
+            border: 2px solid #FECB00;
+        }
+
+        .cal-day-num {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .cal-event {
+            background-color: #003087;
+            color: white;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .cal-event.fundraiser {
+            background-color: #c0392b;
+        }
+
+        .cal-event.community {
+            background-color: #27ae60;
+        }
+
+        .cal-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .cal-nav h3 {
+            font-size: 1.3rem;
+            color: #003087;
+        }
+
+        .cal-nav button {
+            background-color: #003087;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .cal-nav button:hover {
+            background-color: #0057b7;
+        }
+
+        .cal-legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 14px;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .cal-legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #003087;
+            color: #ccc;
+            text-align: center;
+            padding: 30px 40px;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #FECB00;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-text">
+                <h1>Geyserville Kiwanis</h1>
+                <p>Serving the Children of the World</p>
+            </div>
+        </div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#meetings">Meetings</a>
+            <a href="#calendar">Calendar</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Building a Better Community</h2>
+        <p>The Geyserville Kiwanis Club is dedicated to changing the world, one child and one community at a time.</p>
+        <a href="#contact" class="btn">Get Involved</a>
+    </section>
+
+    <main>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>Kiwanis is a global organization of volunteers dedicated to improving the world one child and one community at a time through service and leadership.</p>
+            </div>
+            <div class="card">
+                <h3>Local Impact</h3>
+                <p>From supporting local schools to funding scholarships and community events, the Geyserville Kiwanis Club is active in making our town a better place to live.</p>
+            </div>
+            <div class="card">
+                <h3>Join Us</h3>
+                <p>We welcome community members who share our passion for service. Whether you have an hour or a weekend, there's a place for you in Kiwanis.</p>
+            </div>
+        </div>
+
+        <div class="section" id="about">
+            <h2>About Our Club</h2>
+            <p>The Geyserville Kiwanis Club is part of the worldwide Kiwanis International network, a volunteer organization founded in 1915. Our local chapter has been proudly serving the Geyserville community and the Alexander Valley region for decades. We believe in the power of neighbors helping neighbors — and in giving every child the chance to thrive.</p>
+        </div>
+
+        <div class="section" id="projects">
+            <h2>Community Projects</h2>
+            <p>Our members volunteer their time and resources to support a wide range of local initiatives, including youth scholarships, holiday food drives, school supply donations, local event sponsorships, and beautification projects throughout Geyserville.</p>
+        </div>
+
+        <div class="section" id="meetings">
+            <h2>Club Meetings</h2>
+            <div class="meeting-box">
+                <p><strong>When:</strong> Every Thursday evening</p>
+                <p><strong>Time:</strong> 7:00 PM</p>
+                <p><strong>Location:</strong> Geyserville Community Hall, Geyserville, CA</p>
+                <p style="margin-top: 14px; color: #555;">Visitors are always welcome. Come see what Kiwanis is all about!</p>
+            </div>
+        </div>
+
+        <div class="section" id="calendar">
+            <h2>Calendar</h2>
+
+            <div class="cal-nav">
+                <button onclick="changeMonth(-1)">&#8592; Prev</button>
+                <h3 id="cal-title"></h3>
+                <button onclick="changeMonth(1)">Next &#8594;</button>
+            </div>
+
+            <table class="calendar">
+                <thead>
+                    <tr>
+                        <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+                        <th>Thu</th><th>Fri</th><th>Sat</th>
+                    </tr>
+                </thead>
+                <tbody id="cal-body"></tbody>
+            </table>
+
+            <div class="cal-legend">
+                <span><span class="legend-dot" style="background:#003087;"></span> Club Meeting</span>
+                <span><span class="legend-dot" style="background:#c0392b;"></span> Fundraiser</span>
+                <span><span class="legend-dot" style="background:#27ae60;"></span> Community Event</span>
+            </div>
+        </div>
+
+        <div class="section" id="contact">
+            <h2>Contact Us</h2>
+            <p>Interested in joining or supporting the Geyserville Kiwanis Club? We'd love to hear from you.</p>
+            <br>
+            <div class="meeting-box">
+                <p><strong>Email:</strong> <a href="mailto:info@geyservillekiwanis.org">info@geyservillekiwanis.org</a></p>
+                <p><strong>Location:</strong> Geyserville, CA 95441</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Geyserville Kiwanis Club. All rights reserved.</p>
+        <p style="margin-top: 8px;">A proud member of <a href="https://www.kiwanis.org" target="_blank">Kiwanis International</a></p>
+    </footer>
+
+
+<script>
+    // Events: key = "YYYY-M-D", value = array of {label, type}
+    const events = {
+        // January
+        "2026-1-8":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-1-30": [{ label: "Polenta Dinner", type: "fundraiser" }],
+        // February
+        "2026-2-5":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-2-8":  [{ label: "Pancake Breakfast (Super Bowl)", type: "fundraiser" }],
+        "2026-2-26": [{ label: "Ladies Night", type: "community" }],
+        // March
+        "2026-3-5":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-3-26": [{ label: "Ladies Night", type: "community" }],
+        // April
+        "2026-4-2":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-4-4":  [{ label: "Easter Egg Hunt", type: "community" }],
+        "2026-4-30": [{ label: "Ladies Night", type: "community" }],
+        // May
+        "2026-5-3":  [{ label: "May Day Rib Competition", type: "fundraiser" }],
+        "2026-5-7":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-5-8":  [{ label: "Pie Auction (No Meeting)", type: "fundraiser" }],
+        "2026-5-9":  [{ label: "Governors Visit – Trentadue", type: "meeting" }],
+        "2026-5-21": [{ label: "HFFCF Parade (No Meeting)", type: "community" }],
+        "2026-5-28": [{ label: "Ladies Night – GHS Sr. Dinner", type: "community" }],
+        // June
+        "2026-6-4":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-6-25": [{ label: "Ladies Night – Petersen P.Grnds", type: "community" }],
+        // July
+        "2026-7-2":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-7-30": [{ label: "Ladies Night – Steak & Corn", type: "community" }],
+        // August
+        "2026-8-6":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-8-13": [{ label: "Lake Harry", type: "community" }],
+        "2026-8-27": [{ label: "Ladies Night – Trentadue", type: "community" }],
+        // September
+        "2026-9-3":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-9-24": [{ label: "Ladies Night – Casino", type: "community" }],
+        // October
+        "2026-10-1":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-10-13": [{ label: "Chamber Dinner", type: "community" }],
+        "2026-10-25": [{ label: "Fall Colors – Car Show", type: "fundraiser" }],
+        "2026-10-29": [{ label: "Ladies Night", type: "community" }],
+        "2026-10-31": [{ label: "Halloween @ Firehouse", type: "community" }],
+        // November
+        "2026-11-5":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-11-19": [{ label: "Ladies Night – Installation", type: "community" }],
+        "2026-11-26": [{ label: "Thanksgiving – No Meeting", type: "community" }],
+        // December
+        "2026-12-3":  [{ label: "Board Meeting", type: "meeting" }],
+        "2026-12-10": [{ label: "Christmas Party – Trentadue", type: "community" }],
+        "2026-12-24": [{ label: "Gift & Food Baskets – GCC", type: "community" }],
+    };
+
+    const monthNames = ["January","February","March","April","May","June",
+                        "July","August","September","October","November","December"];
+
+    let current = new Date();
+    let viewYear = current.getFullYear();
+    let viewMonth = current.getMonth(); // 0-indexed
+
+    function renderCalendar() {
+        const title = document.getElementById("cal-title");
+        const body = document.getElementById("cal-body");
+
+        title.textContent = monthNames[viewMonth] + " " + viewYear;
+        body.innerHTML = "";
+
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const today = new Date();
+
+        let day = 1;
+        for (let row = 0; row < 6; row++) {
+            const tr = document.createElement("tr");
+            for (let col = 0; col < 7; col++) {
+                const td = document.createElement("td");
+                const cellIndex = row * 7 + col;
+
+                if (cellIndex < firstDay || day > daysInMonth) {
+                    td.classList.add("inactive");
+                } else {
+                    const isToday = (day === today.getDate() &&
+                                     viewMonth === today.getMonth() &&
+                                     viewYear === today.getFullYear());
+                    if (isToday) td.classList.add("today");
+
+                    const numDiv = document.createElement("div");
+                    numDiv.className = "cal-day-num";
+                    numDiv.textContent = day;
+                    td.appendChild(numDiv);
+
+                    const key = `${viewYear}-${viewMonth + 1}-${day}`;
+                    if (events[key]) {
+                        events[key].forEach(ev => {
+                            const span = document.createElement("span");
+                            span.className = "cal-event" +
+                                (ev.type === "fundraiser" ? " fundraiser" :
+                                 ev.type === "community"  ? " community"  : "");
+                            span.textContent = ev.label;
+                            td.appendChild(span);
+                        });
+                    }
+                    day++;
+                }
+                tr.appendChild(td);
+            }
+            body.appendChild(tr);
+            if (day > daysInMonth) break;
+        }
+    }
+
+    function changeMonth(dir) {
+        viewMonth += dir;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        if (viewMonth < 0)  { viewMonth = 11; viewYear--; }
+        renderCalendar();
+    }
+
+    renderCalendar();
+</script>
+
+</body>
+</html>
